@@ -25,7 +25,7 @@
     var windowHeight = window.innerHeight;
     var triggerPoint = windowHeight * 0.85;
 
-    cards.forEach(function(card, index) {
+    cards.forEach(function(card) {
       var rect = card.getBoundingClientRect();
       if (rect.top < triggerPoint) {
         card.style.opacity = '1';

@@ -58,6 +58,8 @@ body {
   border-bottom: 2px solid #c0d4b0;
   flex-wrap: wrap;
   gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 /* Left: Title + Weather */
@@ -134,26 +136,18 @@ body {
 /* ===== Hero Section ===== */
 .hero {
   width: 100%;
-  height: 320px;
+  max-width: 1200px;
+  margin: 0 auto;
   overflow: hidden;
   position: relative;
 }
 
 .hero-scene {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1600 / 900;
   position: relative;
-  background: linear-gradient(180deg, #b8d4e8 0%, #d4e8f0 40%, #c8dcc0 100%);
-}
-
-/* Sky */
-.sky {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 60%;
-  background: linear-gradient(180deg, #c8e0f0 0%, #dcecf8 60%, #e4f0e0 100%);
+  background: url('hero-banner.png') center center no-repeat;
+  background-size: 100% 100%;
 }
 
 /* Sun */
@@ -168,195 +162,12 @@ body {
   box-shadow: 0 0 40px 20px rgba(255, 230, 100, 0.4),
               0 0 80px 40px rgba(255, 220, 80, 0.2);
   animation: sun-glow 4s ease-in-out infinite;
+  z-index: 10;
 }
 
 @keyframes sun-glow {
   0%, 100% { box-shadow: 0 0 40px 20px rgba(255, 230, 100, 0.4), 0 0 80px 40px rgba(255, 220, 80, 0.2); }
   50% { box-shadow: 0 0 50px 25px rgba(255, 230, 100, 0.5), 0 0 100px 50px rgba(255, 220, 80, 0.25); }
-}
-
-/* Clouds */
-.cloud {
-  position: absolute;
-  background: #d8e8f0;
-  border-radius: 50px;
-  opacity: 0.8;
-}
-
-.cloud::before,
-.cloud::after {
-  content: '';
-  position: absolute;
-  background: inherit;
-  border-radius: 50%;
-}
-
-.cloud-1 {
-  width: 120px;
-  height: 30px;
-  top: 30px;
-  left: 20%;
-}
-
-.cloud-1::before {
-  width: 50px;
-  height: 50px;
-  top: -25px;
-  left: 20px;
-}
-
-.cloud-1::after {
-  width: 40px;
-  height: 40px;
-  top: -20px;
-  left: 60px;
-}
-
-.cloud-2 {
-  width: 100px;
-  height: 25px;
-  top: 50px;
-  left: 40%;
-}
-
-.cloud-2::before {
-  width: 45px;
-  height: 45px;
-  top: -22px;
-  left: 15px;
-}
-
-.cloud-2::after {
-  width: 35px;
-  height: 35px;
-  top: -18px;
-  left: 50px;
-}
-
-.cloud-3 {
-  width: 80px;
-  height: 20px;
-  top: 20px;
-  left: 55%;
-  opacity: 0.6;
-}
-
-.cloud-3::before {
-  width: 35px;
-  height: 35px;
-  top: -18px;
-  left: 10px;
-}
-
-.cloud-3::after {
-  width: 30px;
-  height: 30px;
-  top: -15px;
-  left: 40px;
-}
-
-/* Hills */
-.hill {
-  position: absolute;
-  border-radius: 50% 50% 0 0;
-}
-
-.hill-back {
-  width: 140%;
-  height: 200px;
-  bottom: 30%;
-  left: -20%;
-  background: linear-gradient(180deg, #a8c898 0%, #8ab878 100%);
-  opacity: 0.7;
-}
-
-.hill-front {
-  width: 150%;
-  height: 220px;
-  bottom: 0;
-  left: -25%;
-  background: linear-gradient(180deg, #90c078 0%, #78a860 50%, #689848 100%);
-}
-
-/* Trees */
-.tree {
-  position: absolute;
-}
-
-.tree::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #5a7a4a;
-  border-radius: 50%;
-}
-
-.tree::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #4a6a3a;
-  border-radius: 3px;
-  width: 4px;
-  height: 12px;
-}
-
-.tree-1 { bottom: 55%; left: 10%; }
-.tree-1::before { width: 20px; height: 20px; }
-
-.tree-2 { bottom: 60%; left: 18%; }
-.tree-2::before { width: 25px; height: 25px; }
-
-.tree-3 { bottom: 50%; left: 25%; }
-.tree-3::before { width: 18px; height: 18px; }
-
-.tree-4 { bottom: 65%; left: 60%; }
-.tree-4::before { width: 22px; height: 22px; }
-
-.tree-5 { bottom: 55%; left: 75%; }
-.tree-5::before { width: 28px; height: 28px; }
-
-.tree-6 { bottom: 45%; left: 85%; }
-.tree-6::before { width: 16px; height: 16px; }
-
-.tree-7 { bottom: 70%; left: 45%; }
-.tree-7::before { width: 24px; height: 24px; }
-
-/* Path / trail */
-.path {
-  position: absolute;
-  bottom: 10%;
-  right: 15%;
-  width: 40px;
-  height: 120px;
-  background: linear-gradient(180deg, #c8b888 0%, #b8a878 100%);
-  border-radius: 40% 60% 0 0;
-  transform: rotate(15deg);
-  opacity: 0.5;
-}
-
-/* Campground area */
-.campground {
-  position: absolute;
-  bottom: 30%;
-  left: 30%;
-  width: 200px;
-  height: 60px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  padding: 8px;
-}
-
-.campground::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse, rgba(120, 160, 80, 0.3) 0%, transparent 70%);
 }
 
 /* ===== Content Section ===== */
@@ -420,6 +231,18 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+}
+
+.card p {
+  margin: 0.5rem 0;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  color: #3a4a3a;
+}
+
+.card p strong {
+  color: #2c3e2c;
+  font-weight: 700;
 }
 
 /* Card Titles */
@@ -559,19 +382,13 @@ body {
   }
 
   .hero {
-    height: 220px;
+    width: 100%;
+    max-width: 100%;
   }
 
-  .sun {
-    width: 35px;
-    height: 35px;
-    right: 40px;
-    top: 10px;
+  .hero-scene {
+    width: 100%;
   }
-
-  .cloud-1 { width: 80px; height: 20px; }
-  .cloud-2 { width: 60px; height: 15px; }
-  .cloud-3 { display: none; }
 }
 
 @media (max-width: 480px) {
@@ -585,6 +402,11 @@ body {
   }
 
   .hero {
-    height: 180px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-scene {
+    width: 100%;
   }
 }
