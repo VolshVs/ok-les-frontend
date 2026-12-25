@@ -4,6 +4,7 @@
   // === Конфигурация бэкенда ===
   // Бэкенд Django доступен по этому адресу
   const BACKEND_API = 'http://volshvs.gitverse.site/ok-les/api';
+  const FRONTEND_URL = 'http://xn--80aekbpbca2c6a.xn--p1ai/';
 
   // === Плавная прокрутка ===
   document.querySelectorAll('.nav-link').forEach(function(link) {
