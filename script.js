@@ -1,7 +1,11 @@
 (function() {
   'use strict';
 
-  // Плавная прокрутка для навигации
+  // === Конфигурация бэкенда ===
+  // Бэкенд Django доступен по этому адресу
+  const BACKEND_API = 'http://volshvs.gitverse.site/ok-les/api';
+
+  // === Плавная прокрутка ===
   document.querySelectorAll('.nav-link').forEach(function(link) {
     link.addEventListener('click', function(e) {
       e.preventDefault();
@@ -13,7 +17,7 @@
     });
   });
 
-  // Анимация появления карточек при скролле
+  // === Анимация карточек при скролле ===
   var cards = document.querySelectorAll('.card');
 
   function checkCardsVisibility() {
@@ -29,14 +33,12 @@
     });
   }
 
-  // Инициализация карточек
   cards.forEach(function(card) {
     card.style.opacity = '0';
     card.style.transform = 'translateY(20px)';
     card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
   });
 
-  // Задержка анимации для каждой карточки
   cards.forEach(function(card, index) {
     card.style.transitionDelay = (index * 0.1) + 's';
   });
@@ -44,7 +46,7 @@
   window.addEventListener('scroll', checkCardsVisibility);
   window.addEventListener('load', checkCardsVisibility);
 
-  // Подсветка навигации при скролле
+  // === Подсветка навигации при скролле ===
   var navLinks = document.querySelectorAll('.nav-link');
   var sections = [];
 
@@ -75,7 +77,7 @@
 
   window.addEventListener('scroll', updateActiveNav);
 
-  // Интерактивность карточек — эффект "нажатия"
+  // === Эффект нажатия на карточки ===
   cards.forEach(function(card) {
     card.addEventListener('mousedown', function() {
       card.style.transform = 'scale(0.98)';
@@ -93,12 +95,65 @@
     });
   });
 
-  // Динамическая температура (имитация)
+  // === Динамическая температура ===
   var weatherInfo = document.querySelector('.weather-info');
   if (weatherInfo) {
     var temperatures = [10, 12, 8, 11, 14, 9, 7, 13];
     var currentTemp = temperatures[Math.floor(Math.random() * temperatures.length)];
-    weatherInfo.textContent = 'В Григорьевском +' + currentTemp + '&deg;C';
+    weatherInfo.textContent = 'В Григорьевском +' + currentTemp + '\u00B0C';
   }
+
+  // === Загрузка данных с бэкенда ===
+  function loadFromBackend(endpoint, callback) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', BACKEND_API + endpoint, true);
+    xhr.setRequestHeader('Accept', 'application/json');
+    xhr.timeout = 5000;
+    
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+          try {
+            var data = JSON.parse(xhr.responseText);
+            callback(null, data);
+          } catch(e) {
+            callback('Parse error', null);
+          }
+        } else {
+          // Бэкенд ещё не доступен — показываем заглушки
+          console.log('Backend not available, using static content');
+        }
+      }
+    };
+    
+    xhr.onerror = function() {
+      console.log('Backend connection error');
+    };
+    
+    xhr.send();
+  }
+
+  // Загружаем голосование (если API есть)
+  var votingSection = document.querySelector('h2:contains("Голосовалка")') || 
+                      Array.from(document.querySelectorAll('.card')).find(function(c) {
+                        return c.querySelector('.card-title') && 
+                               c.querySelector('.card-title').textContent.includes('Голосовалка');
+                      });
+
+  if (votingSection) {
+    loadFromBackend('/voting/', function(err, data) {
+      if (!err && data) {
+        console.log('Voting data loaded:', data);
+        // TODO: отрисовать данные голосования
+      }
+    });
+  }
+
+  // Загружаем погоду (если API есть)
+  loadFromBackend('/weather/', function(err, data) {
+    if (!err && data && weatherInfo) {
+      weatherInfo.textContent = 'В Григорьевском +' + data.temperature + '\u00B0C';
+    }
+  });
 
 })();
