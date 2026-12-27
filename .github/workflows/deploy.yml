@@ -1,0 +1,35 @@
+name: Deploy to Beget
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Beget FTP
+        uses: SamKirkless/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASS }}
+          local-dir: ./
+          server-dir: /okskielesa.rf/public_html/
+          exclude: |
+            --exclude=.github
+            --exclude=.gitignore
+            --exclude=README.txt
+            --exclude=server.js
+            --exclude=*.py
+            --exclude=create-favicon.py
+            --exclude=backend-cors-patch.py
+            --exclude=upload-webhook.py
+            --exclude=deploy.sh
+            --exclude=webhook.php
+            --exclude=.gitverse
